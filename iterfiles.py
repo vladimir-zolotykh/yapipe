@@ -36,7 +36,8 @@ def iter_open(paths: IterPath) -> IterOpen:
 
 def iter_join(files: Iterator[FileIO]) -> IterLine:
     for file in files:
-        yield from file
+        for line_no, line in enumerate(file, 1):
+            yield f"{file.__file__}.{line_no}: {line}"
 
 
 def iter_lines(lines: IterLine, pat: str):
