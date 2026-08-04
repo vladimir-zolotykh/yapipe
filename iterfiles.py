@@ -7,6 +7,8 @@ import re
 from pathlib import Path
 import gzip
 import bz2
+import argparse
+import argcomplete
 
 IterPath = Iterator[str]
 FileIO = TextIO
@@ -55,9 +57,19 @@ def iter_lines(lines: IterLine, pat: str) -> IterLine:
             yield line
 
 
+parser = argparse.ArgumentParser(
+    description="Scan/select/print files",
+    formatter_class=argparse.ArgumentDefaultsHelpFormatter,
+)
+parser.add_argument("--select-file", default="0108", help="Narrow files")
+parser.add_argument("--select-line", default="NerdRanchEurope", help="Narrow lines")
+parser.add_argument("--top-dir", default="REF/www", help="Root folder to scan")
+
 if __name__ == "__main__":
-    paths: IterPath = iter_files("REF/www", "0108")
+    argcomplete.autocomplete(parser)
+    args = parser.parse_args()
+    paths: IterPath = iter_files(args.top_dir, args.select_file)
     files: IterOpen = iter_open(paths)
     lines: IterLine = iter_join(files)
-    for line in iter_lines(lines, "NerdRanchEurope"):
+    for line in iter_lines(lines, args.select_line):
         print(line, end="")
