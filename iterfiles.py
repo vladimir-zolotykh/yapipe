@@ -19,15 +19,15 @@ def iter_files(root: str, pat: str) -> IterPath:
     for dirpath, dirnames, filenames in os.walk(root):
         for file in filenames:
             if re.search(pat, file):
-                yield file
+                yield os.path.join(dirpath, file)
 
 
 def iter_open(paths: IterPath) -> IterOpen:
     for path in paths:
         if path.endswith(".gz"):
             fd = gzip.open(path, "rt")
-        elif path.endswith(".bz2", "rt"):
-            fd = bz2.open(path)
+        elif path.endswith(".bz2"):
+            fd = bz2.open(path, "rt")
         else:
             fd = open(path)
         with fd:
