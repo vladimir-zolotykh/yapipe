@@ -8,7 +8,7 @@ from pathlib import Path
 import gzip
 import bz2
 
-IterPath = Iterator[Path]
+IterPath = Iterator[str]
 FileIO = TextIO
 IterOpen = Iterator[FileIO]
 Line = str
@@ -19,6 +19,8 @@ def iter_files(root: str, pat: str) -> IterPath:
     for dirpath, dirnames, filenames in os.walk(root):
         for file in filenames:
             if re.search(pat, file):
+                # iterfiles.py:22: error: Incompatible types in "yield" (actual type "str", expected type "Path")  [misc]
+
                 yield os.path.join(dirpath, file)
 
 
@@ -37,10 +39,12 @@ def iter_open(paths: IterPath) -> IterOpen:
 def iter_join(files: Iterator[FileIO]) -> IterLine:
     for file in files:
         for line_no, line in enumerate(file, 1):
-            yield f"{file.__file__}.{line_no}: {line}"
+            # iterfiles.py:42: error: "TextIO" has no attribute "__file__"  [attr-defined]
+
+            yield f"{file.name}.{line_no}: {line}"
 
 
-def iter_lines(lines: IterLine, pat: str):
+def iter_lines(lines: IterLine, pat: str) -> IterLine:
     for line in lines:
         if pat == "*":
             yield line
