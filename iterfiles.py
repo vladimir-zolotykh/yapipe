@@ -44,7 +44,7 @@ def iter_join(files: Iterator[FileIO]) -> IterLine:
                     name = file._fp.name
                 except AttributeError:
                     name = "<unknown>"
-            yield f"{name}.{line_no}: {line}"
+            yield f"{os.path.basename(name)}.{line_no}: {line}"
 
 
 def iter_lines(lines: IterLine, pat: str) -> IterLine:
