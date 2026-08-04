@@ -19,8 +19,6 @@ def iter_files(root: str, pat: str) -> IterPath:
     for dirpath, dirnames, filenames in os.walk(root):
         for file in filenames:
             if re.search(pat, file):
-                # iterfiles.py:22: error: Incompatible types in "yield" (actual type "str", expected type "Path")  [misc]
-
                 yield os.path.join(dirpath, file)
 
 
@@ -39,8 +37,6 @@ def iter_open(paths: IterPath) -> IterOpen:
 def iter_join(files: Iterator[FileIO]) -> IterLine:
     for file in files:
         for line_no, line in enumerate(file, 1):
-            # iterfiles.py:42: error: "TextIO" has no attribute "__file__"  [attr-defined]
-
             yield f"{file.name}.{line_no}: {line}"
 
 
