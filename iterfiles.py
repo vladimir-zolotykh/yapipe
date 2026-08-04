@@ -37,7 +37,11 @@ def iter_open(paths: IterPath) -> IterOpen:
 def iter_join(files: Iterator[FileIO]) -> IterLine:
     for file in files:
         for line_no, line in enumerate(file, 1):
-            yield f"{file.name}.{line_no}: {line}"
+            # yield f"{file.name}.{line_no}: {line}"
+            try:
+                yield f"{file.name}.{line_no}: {line}"
+            except AttributeError:
+                yield f"'BZ2File'.{line_no}: {line}"
 
 
 def iter_lines(lines: IterLine, pat: str) -> IterLine:
