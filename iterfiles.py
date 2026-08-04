@@ -38,12 +38,13 @@ def iter_join(files: Iterator[FileIO]) -> IterLine:
     for file in files:
         for line_no, line in enumerate(file, 1):
             try:
-                yield f"{file.name}.{line_no}: {line}"
+                name = file.name
             except AttributeError:
                 try:
-                    yield f"{file._fp.name}.{line_no}: {line}"
+                    name = file._fp.name
                 except AttributeError:
-                    yield f"<unknown>.{line_no}: {line}"
+                    name = "<unknown>"
+            yield f"{name}.{line_no}: {line}"
 
 
 def iter_lines(lines: IterLine, pat: str) -> IterLine:
