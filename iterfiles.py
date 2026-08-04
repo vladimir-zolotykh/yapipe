@@ -64,6 +64,12 @@ parser = argparse.ArgumentParser(
 parser.add_argument("--select-file", default="0108", help="Narrow files")
 parser.add_argument("--select-line", default="NerdRanchEurope", help="Narrow lines")
 parser.add_argument("--top-dir", default="REF/www", help="Root folder to scan")
+parser.add_argument(
+    "--action",
+    choices=["print", "count-bytes"],
+    default="print",
+    help="Print selected line or sum bytes in them",
+)
 
 if __name__ == "__main__":
     argcomplete.autocomplete(parser)
@@ -71,5 +77,8 @@ if __name__ == "__main__":
     paths: IterPath = iter_files(args.top_dir, args.select_file)
     files: IterOpen = iter_open(paths)
     lines: IterLine = iter_join(files)
-    for line in iter_lines(lines, args.select_line):
-        print(line, end="")
+    if args.action == "print":
+        for line in iter_lines(lines, args.select_line):
+            print(line, end="")
+    else:
+        n = sum(int(s.rsplit(None, 1)[-1]) for s in iter_lines(lines, args.select_line))
