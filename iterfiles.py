@@ -37,18 +37,20 @@ def iter_open(paths: IterPath) -> IterOpen:
 def iter_join(files: Iterator[FileIO]) -> IterLine:
     for file in files:
         for line_no, line in enumerate(file, 1):
-            # yield f"{file.name}.{line_no}: {line}"
             try:
                 yield f"{file.name}.{line_no}: {line}"
             except AttributeError:
-                yield f"'BZ2File'.{line_no}: {line}"
+                try:
+                    yield f"{file._fp.name}.{line_no}: {line}"
+                except AttributeError:
+                    yield f"<unknown>.{line_no}: {line}"
 
 
 def iter_lines(lines: IterLine, pat: str) -> IterLine:
     for line in lines:
         if pat == "*":
             yield line
-        elif re.search(line, pat):
+        elif re.search(pat, line):
             yield line
 
 
@@ -57,4 +59,4 @@ if __name__ == "__main__":
     files: IterOpen = iter_open(paths)
     lines: IterLine = iter_join(files)
     for line in iter_lines(lines, "NerdRanchEurope"):
-        print(line)
+        print(line, end="")
