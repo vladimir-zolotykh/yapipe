@@ -81,16 +81,11 @@ if __name__ == "__main__":
         for line in iter_lines(lines, args.select_line):
             print(line, end="")
     else:
-
-        def to_int(s):
-            try:
-                return int(s)
-            except ValueError:
-                return 0
-
         print(
             sum(
-                to_int(s.rsplit(None, 1)[-1])
-                for s in iter_lines(lines, args.select_line)
+                int(cnt)
+                for line in iter_lines(lines, args.select_line)
+                for cnt in [line.rsplit(None, 1)[-1]]
+                if cnt != "-"
             )
         )
