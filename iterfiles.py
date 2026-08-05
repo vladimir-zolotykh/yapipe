@@ -29,7 +29,8 @@ def iter_open(paths: IterPath) -> IterOpen:
         if path.suffix == ".gz":
             fd = gzip.open(path, "rt")
         elif path.suffix == ".bz2":
-            fd = bz2.open(path, "rt")
+            fd = bz2.open(path, "rt")  # <class '_io.TextIOWrapper'>
+            fd._original_path = path
         else:
             fd = open(path)
         with fd:
@@ -45,7 +46,8 @@ def iter_join(files: Iterator[FileIO]) -> IterLine:
                 try:
                     name = file._fp.name
                 except AttributeError:
-                    name = "<unknown>"
+                    # name = "<unknown>"
+                    name = file._original_path
             yield f"{os.path.basename(name)}.{line_no}: {line}"
 
 
